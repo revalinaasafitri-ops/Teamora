@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8e8ed;
+    color: #421326;
+}
+
+header {
+    background: #421326;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: #f4b5cb;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #421326, #8c3155, #d77a9d);
+    color: white;
+    min-height: 430px;
+    padding: 90px 8%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(48px, 9vw, 85px);
+    background: linear-gradient(90deg, #ffd5e3, #e58aad, #a72d60);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.8;
+    color: #ffe8f0;
+}
+
+.hero button {
+    margin-top: 28px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #f6c6d7;
+    color: #421326;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 34px;
+    color: #87304f;
+    margin-bottom: 15px;
+}
+
+.section p {
+    line-height: 1.8;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px 12px 25px;
+    border-radius: 5px;
+    box-shadow: 0 8px 22px #6b29401c;
+    transform: rotate(-2deg);
+    transition: 0.3s;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-7px) rotate(0);
+}
+
+.photo-placeholder {
+    height: 190px;
+    background: linear-gradient(135deg, #e9b6c8, #f8e5ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #77334e;
+    font-size: 13px;
+}
+
+.photo-card h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 19px;
+    margin-top: 14px;
+    color: #7d2c4b;
+}
+
+footer {
+    background: #421326;
+    color: #f8dce6;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+}
