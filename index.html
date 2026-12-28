@@ -1,347 +1,208 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TEAMORA | Every Moment Has Its Own Story</title>
+<title>TEAMORA - Our Memories</title>
 
-    <meta name="description" content="TEAMORA - A collection of people, memories, and beautiful journeys.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+html {
+    scroll-behavior: smooth;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+body {
+    background: #f9eaf0;
+    color: #512d3a;
+    font-family: 'Poppins', sans-serif;
+}
 
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: #fff8fa;
-            color: #492b39;
-        }
+/* HERO */
+.hero {
+    min-height: 90vh;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
 
-        /* NAVBAR */
-        header {
-            width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #fff8fa;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px rgba(80, 30, 50, 0.06);
-        }
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+}
 
-        .logo {
-            font-family: 'Pacifico', cursive;
-            font-size: 27px;
-            color: #873d5b;
-        }
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 55px;
+    color: #71394e;
+    margin-bottom: 25px;
+}
 
-        nav {
-            display: flex;
-            gap: 30px;
-        }
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
 
-        nav a {
-            text-decoration: none;
-            color: #593847;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
+.hero p {
+    font-size: 16px;
+    color: #795b67;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
 
-        nav a:hover {
-            color: #c45d83;
-        }
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #71394e;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
 
-        /* HERO */
-        .hero {
-            min-height: 85vh;
-            padding: 80px 8%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #f7dce5, #fcecf1, #eac5d3);
-        }
+.btn:hover {
+    background: #a35e79;
+    transform: translateY(-3px);
+}
 
-        .hero-label {
-            letter-spacing: 4px;
-            font-size: 12px;
-            color: #98516c;
-            margin-bottom: 25px;
-        }
+.hero-image {
+    flex: 1;
+    min-width: 280px;
+}
 
-        .hero h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(55px, 10vw, 95px);
-            color: #873d5b;
-            margin-bottom: 20px;
-        }
+.hero-image img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 45% 45% 20px 20px;
+    box-shadow: 12px 12px 0 #e9c4d1;
+}
 
-        .hero h2 {
-            font-size: clamp(18px, 3vw, 25px);
-            font-weight: 500;
-            margin-bottom: 15px;
-        }
+/* GALLERY */
+.gallery {
+    padding: 70px 8%;
+    text-align: center;
+}
 
-        .hero p {
-            max-width: 520px;
-            line-height: 1.8;
-            color: #765263;
-            font-size: 15px;
-        }
+.gallery h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
 
-        .hero-button {
-            margin-top: 35px;
-            padding: 14px 30px;
-            background: #873d5b;
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+.gallery-description {
+    color: #896b77;
+    margin-bottom: 35px;
+}
 
-        .hero-button:hover {
-            background: #642b43;
-            transform: translateY(-3px);
-        }
+.photo-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #71394e18;
+}
 
-        /* SECTION */
-        .section {
-            padding: 90px 8%;
-            text-align: center;
-        }
+.photo-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+}
 
-        .section-label {
-            color: #c16b8a;
-            letter-spacing: 3px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
+.photo-card p {
+    padding: 15px 5px 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
 
-        .section h2 {
-            font-family: 'Pacifico', cursive;
-            font-size: 38px;
-            color: #873d5b;
-            margin-bottom: 20px;
-        }
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #896b77;
+    font-size: 13px;
+}
 
-        .section-description {
-            max-width: 650px;
-            margin: 0 auto;
-            color: #806574;
-            font-size: 15px;
-            line-height: 1.9;
-        }
+@media (max-width: 700px) {
+    .hero {
+        text-align: center;
+        padding: 45px 7%;
+    }
 
-        /* GALLERY */
-        .gallery-section {
-            background: #fcecf1;
-        }
+    .logo {
+        font-size: 43px;
+    }
 
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 280px));
-            justify-content: center;
-            gap: 35px;
-            margin-top: 45px;
-        }
+    .hero-image img {
+        max-height: 320px;
+    }
 
-        .photo-card {
-            background: white;
-            padding: 12px 12px 22px;
-            border-radius: 5px;
-            box-shadow: 0 8px 25px rgba(90, 40, 60, 0.10);
-            transition: 0.3s;
-            transform: rotate(-2deg);
-        }
-
-        .photo-card:hover {
-            transform: rotate(0deg) translateY(-7px);
-        }
-
-        .gallery-photo {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            display: block;
-            border-radius: 3px;
-        }
-
-        .photo-card h3 {
-            font-size: 16px;
-            margin-top: 18px;
-            color: #873d5b;
-        }
-
-        .photo-card p {
-            font-size: 12px;
-            color: #9b7b8a;
-            margin-top: 7px;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #71364f;
-            color: #fff0f5;
-            text-align: center;
-            padding: 35px 15px;
-        }
-
-        footer h3 {
-            font-family: 'Pacifico', cursive;
-            font-size: 25px;
-            margin-bottom: 10px;
-        }
-
-        footer p {
-            font-size: 12px;
-            line-height: 1.8;
-            color: #f3dce5;
-        }
-
-        /* MOBILE */
-        @media (max-width: 600px) {
-            header {
-                padding: 15px 5%;
-            }
-
-            .logo {
-                font-size: 23px;
-            }
-
-            nav {
-                gap: 13px;
-            }
-
-            nav a {
-                font-size: 12px;
-            }
-
-            .hero {
-                min-height: 75vh;
-                padding: 60px 6%;
-            }
-
-            .section {
-                padding: 65px 6%;
-            }
-
-            .section h2 {
-                font-size: 32px;
-            }
-
-            .gallery {
-                grid-template-columns: minmax(0, 300px);
-            }
-        }
-    </style>
+    .photo-card img {
+        height: 260px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
+<section class="hero">
+
+    <div class="hero-text">
         <div class="logo">TEAMORA.</div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#gallery">Gallery</a>
-        </nav>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-label">A LITTLE COLLECTION OF MEMORIES</div>
-
-        <h1>TEAMORA.</h1>
-
-        <h2>Every moment has its own story.</h2>
+        <h1>Every moment<br>
+        has its own story.</h1>
 
         <p>
-            A collection of people, memories, and beautiful journeys.
-            Every picture holds a story worth remembering.
+            A collection of people, memories,
+            and beautiful journeys.
         </p>
 
-        <a href="#gallery" class="hero-button">
-            Explore Our Memories
+        <a href="#memories" class="btn">
+            Explore Our Memories →
         </a>
-    </section>
+    </div>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="section-label">GET TO KNOW US</div>
+    <div class="hero-image">
+        <img src="images/team2.jpg" alt="TEAMORA Memories">
+    </div>
 
-        <h2>About TEAMORA</h2>
+</section>
 
-        <p class="section-description">
-            TEAMORA is a digital space to collect stories,
-            capture meaningful moments, and preserve memories
-            from every journey.
+<section class="gallery" id="memories">
 
-            From little moments to unforgettable experiences,
-            every story deserves a place to be remembered.
-        </p>
-    </section>
+    <h2>Our Little Memories</h2>
 
-    <!-- GALLERY -->
-    <section class="section gallery-section" id="gallery">
-        <div class="section-label">OUR LITTLE MEMORIES</div>
+    <p class="gallery-description">
+        Every picture holds a beautiful story.
+    </p>
 
-        <h2>Memory Gallery</h2>
+    <div class="photo-card">
+        <img src="images/team2.jpg" alt="Our Team">
+        <p>A moment to remember ♡</p>
+    </div>
 
-        <p class="section-description">
-            A glimpse of moments, togetherness, and experiences
-            that become part of our story.
-        </p>
+</section>
 
-        <div class="gallery">
-
-            <!-- PHOTO 1 -->
-            <div class="photo-card">
-                <img
-                    src="images/team2.jpg"
-                    alt="Our Team"
-                    class="gallery-photo"
-                >
-
-                <h3>Our Beginning</h3>
-
-                <p>Every journey starts with a story.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <h3>TEAMORA.</h3>
-
-        <p>
-            Every moment has its own story.<br>
-            Made with memories and meaningful moments.
-        </p>
-
-        <p style="margin-top: 15px;">
-            © 2026 TEAMORA. All Rights Reserved.
-        </p>
-    </footer>
+<footer>
+    © 2026 TEAMORA. Made with love.
+</footer>
 
 </body>
 </html>
