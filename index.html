@@ -22,6 +22,7 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+/* HERO */
 .hero {
     min-height: 90vh;
     padding: 65px 8%;
@@ -82,6 +83,7 @@ body {
     box-shadow: 12px 12px 0 #e9c4d1;
 }
 
+/* MEMORIES */
 section.memories {
     padding: 70px 8%;
     text-align: center;
@@ -148,6 +150,7 @@ section.memories {
     font-weight: 600;
 }
 
+/* GALLERY */
 #gallery {
     display: none;
     padding: 65px 8%;
@@ -174,9 +177,16 @@ section.memories {
 .gallery-desc {
     color: #896b77;
     margin-bottom: 35px;
+    line-height: 1.9;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.day-section { margin: 45px 0; }
+.day-section {
+    margin: 45px 0 65px;
+    text-align: left;
+}
 
 .day-title {
     font-family: 'Playfair Display', serif;
@@ -186,32 +196,88 @@ section.memories {
 
 .day-desc {
     color: #896b77;
-    margin-bottom: 23px;
+    margin-bottom: 22px;
     font-size: 14px;
+    line-height: 1.9;
+}
+
+/* HORIZONTAL PHOTO SLIDER */
+.slider-wrapper {
+    position: relative;
 }
 
 .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 5px 5px 20px;
 }
 
-.photo-grid img {
+.photo-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.photo-card {
+    flex: 0 0 340px;
+    scroll-snap-align: start;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #71394e12;
+}
+
+.photo-card img {
     width: 100%;
-    height: 240px;
+    height: 250px;
     object-fit: cover;
-    border-radius: 15px;
+    display: block;
     cursor: pointer;
     transition: .3s;
 }
 
-.photo-grid img:hover { transform: scale(1.025); }
+.photo-card img:hover {
+    transform: scale(1.025);
+}
+
+.photo-caption {
+    padding: 13px 16px;
+    color: #896b77;
+    font-size: 12px;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.slider-controls button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #71394e;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.slider-controls button:hover {
+    background: #a35e79;
+}
 
 .empty {
     color: #896b77;
     padding: 25px;
     background: white;
     border-radius: 15px;
+    width: 100%;
+    text-align: center;
 }
 
 #status {
@@ -226,6 +292,7 @@ footer {
     font-size: 13px;
 }
 
+/* LIGHTBOX */
 .lightbox {
     display: none;
     position: fixed;
@@ -257,15 +324,20 @@ footer {
 
     .categories { grid-template-columns: 1fr; }
 
-    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-card { flex-basis: 82%; }
 
-    .photo-grid img { height: 170px; }
+    .photo-card img { height: 210px; }
+
+    .gallery-heading { font-size: 30px; }
+
+    #gallery { padding: 45px 6%; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HERO -->
 <header class="hero">
     <div class="hero-text">
         <div class="logo">TEAMORA.</div>
@@ -285,6 +357,7 @@ footer {
     </div>
 </header>
 
+<!-- CATEGORY PAGE -->
 <section class="memories" id="memories">
     <h2 class="section-title">Our Memories</h2>
 
@@ -335,7 +408,9 @@ footer {
     </div>
 </section>
 
+<!-- GALLERY PAGE -->
 <section id="gallery">
+
     <button class="back" onclick="backToCategories()">
         ← Back to Memories
     </button>
@@ -344,8 +419,10 @@ footer {
     <p class="gallery-desc" id="gallery-desc"></p>
 
     <div id="gallery-content"></div>
+
 </section>
 
+<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightbox-image" alt="Memory photo">
 </div>
@@ -359,47 +436,70 @@ const OWNER = "revalinaasafitri-ops";
 const REPO = "Teamora";
 const BRANCH = "main";
 
+/* CATEGORY AND CAPTIONS */
+
 const categories = {
+
     workshop: {
         title: "Workshop 3D Design",
         description: "Two days of learning, creativity, and togetherness.",
+
         folder: "workshop",
+
         days: [
             {
                 folder: "day1",
                 title: "Day 01 — First Day of Creation",
-                description: "A day filled with new experiences and learning."
+
+                description:
+                "Every journey begins with a first step. Hari pertama menjadi awal dari cerita kami di STMIK Antar Bangsa, tempat kami belajar, mencoba, dan tumbuh bersama sebagai bagian dari keluarga Sistem Informasi. A day full of new experiences, meaningful connections, and beautiful memories. Because every little step is part of a bigger journey. | STMIK Antar Bangsa — @stmik.si"
             },
+
             {
                 folder: "day2",
                 title: "Day 02 — Memories We Created",
-                description: "Two days of teamwork and unforgettable moments."
+
+                description:
+                "More than just a workshop, this is a story worth remembering. Tentang keberanian untuk mencoba hal baru, belajar dari setiap proses, dan menemukan makna dalam kebersamaan. Because sometimes, the best memories come from the simplest moments we share."
             }
         ]
     },
 
     wisuda: {
         title: "Graduation Committee",
-        description: "Behind the scenes of a special graduation day.",
+
+        description:
+        "Di balik sebuah perayaan, ada tangan-tangan yang bekerja, waktu yang dikorbankan, dan cerita kebersamaan yang tak selalu terlihat. Every smile holds a story, and every moment becomes a memory worth keeping.",
+
         folder: "wisuda"
     },
 
     mastama: {
         title: "MASTAMA",
-        description: "A collection of our MASTAMA moments.",
+
+        description:
+        "Every new beginning comes with a beautiful story. Dari pertemuan pertama yang penuh rasa ingin tahu, perlahan tumbuh kebersamaan, pengalaman, dan cerita yang akan selalu menjadi bagian dari perjalanan kami.",
+
         folder: "mastama"
     },
 
     kelassi: {
         title: "Class Moments",
-        description: "Little moments and stories from our class.",
-        folder: "kelassi"
+
+        description:
+        "Little moments, unforgettable memories. Mungkin suatu hari nanti kita akan sibuk dengan perjalanan masing-masing, tetapi cerita sederhana di ruang kelas ini akan selalu punya tempat tersendiri. The best memories are often made in the simplest moments.",
+
+        folder: "Kelass SI"
     }
 };
 
+
+/* GET PHOTOS FROM GITHUB */
+
 async function getPhotos(path) {
+
     const url =
-        `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`;
+        `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodeURIComponent(path).replace(/%2F/g, "/")}?ref=${BRANCH}`;
 
     const response = await fetch(url);
 
@@ -409,135 +509,244 @@ async function getPhotos(path) {
 
     const files = await response.json();
 
-    return files.filter(file =>
-        file.type === "file" &&
-        /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-    );
+    return files
+        .filter(file =>
+            file.type === "file" &&
+            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        )
+        .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+
+/* SHOW HORIZONTAL PHOTOS */
+
 function showPhotoGrid(files) {
+
     if (!files.length) {
         return '<div class="empty">Belum ada foto di folder ini.</div>';
     }
 
+    const sliderId = "slider-" + Math.random().toString(36).slice(2, 9);
+
     return `
-        <div class="photo-grid">
-            ${files.map(file => `
-                <img
-                    src="${file.download_url}"
-                    alt="${file.name}"
-                    loading="lazy"
-                    onclick="showLightbox('${file.download_url}')"
-                >
-            `).join("")}
+        <div class="slider-wrapper">
+
+            <div class="slider-controls">
+                <button onclick="geser('${sliderId}', -1)" aria-label="Foto sebelumnya">‹</button>
+                <button onclick="geser('${sliderId}', 1)" aria-label="Foto berikutnya">›</button>
+            </div>
+
+            <div class="photo-grid" id="${sliderId}">
+
+                ${files.map(file => `
+                    <div class="photo-card">
+
+                        <img
+                            src="${file.download_url}"
+                            alt="${file.name}"
+                            loading="lazy"
+                            onclick="showLightbox(this.src)"
+                        >
+
+                        <div class="photo-caption">
+                            ${file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
+                        </div>
+
+                    </div>
+                `).join("")}
+
+            </div>
         </div>
     `;
 }
 
+
+/* MOVE SLIDER */
+
+function geser(id, arah) {
+
+    const slider = document.getElementById(id);
+
+    if (!slider) return;
+
+    slider.scrollBy({
+        left: arah * 360,
+        behavior: "smooth"
+    });
+}
+
+
+/* LOAD COVER PHOTOS */
+
 async function loadCovers() {
+
     const status = document.getElementById("status");
 
-    try {
-        for (const key of Object.keys(categories)) {
-            const category = categories[key];
-            let photos = [];
+    for (const key of Object.keys(categories)) {
+
+        const category = categories[key];
+        let photos = [];
+
+        try {
 
             if (category.days) {
+
                 for (const day of category.days) {
+
                     const files = await getPhotos(
                         `images/${category.folder}/${day.folder}`
                     );
+
                     photos.push(...files);
                 }
+
             } else {
-                photos = await getPhotos(`images/${category.folder}`);
+
+                photos = await getPhotos(
+                    `images/${category.folder}`
+                );
+
             }
 
             const cover = document.getElementById("cover-" + key);
 
             if (photos.length > 0) {
+
                 cover.src = photos[0].download_url;
+
             } else {
+
                 cover.style.display = "none";
+
             }
+
+        } catch (error) {
+
+            console.error(error);
+
+            const cover = document.getElementById("cover-" + key);
+
+            cover.style.display = "none";
+
         }
-
-        status.style.display = "none";
-
-    } catch (error) {
-        status.textContent =
-            "Ada folder yang belum ditemukan. Periksa nama folder GitHub.";
-        console.error(error);
     }
+
+    status.style.display = "none";
 }
 
+
+/* OPEN CATEGORY GALLERY */
+
 async function openGallery(key) {
+
     const category = categories[key];
 
     document.querySelector(".memories").style.display = "none";
 
     const gallery = document.getElementById("gallery");
+
     gallery.style.display = "block";
 
-    document.getElementById("gallery-title").textContent = category.title;
-    document.getElementById("gallery-desc").textContent = category.description;
+    document.getElementById("gallery-title").textContent =
+        category.title;
+
+    document.getElementById("gallery-desc").textContent =
+        category.description;
 
     const content = document.getElementById("gallery-content");
+
     content.innerHTML = '<p>Loading photos...</p>';
 
     window.scrollTo(0, 0);
 
     try {
+
         if (category.days) {
+
             let html = "";
 
             for (const day of category.days) {
+
                 const photos = await getPhotos(
                     `images/${category.folder}/${day.folder}`
                 );
 
                 html += `
+
                     <div class="day-section">
-                        <h3 class="day-title">${day.title}</h3>
-                        <p class="day-desc">${day.description}</p>
+
+                        <h3 class="day-title">
+                            ${day.title}
+                        </h3>
+
+                        <p class="day-desc">
+                            ${day.description}
+                        </p>
+
                         ${showPhotoGrid(photos)}
+
                     </div>
+
                 `;
             }
 
             content.innerHTML = html;
 
         } else {
+
             const photos = await getPhotos(
                 `images/${category.folder}`
             );
 
             content.innerHTML = showPhotoGrid(photos);
+
         }
 
     } catch (error) {
+
         content.innerHTML =
             '<div class="empty">Foto belum dapat dimuat. Periksa nama folder dan file di GitHub.</div>';
+
         console.error(error);
+
     }
 }
 
+
+/* BACK TO CATEGORIES */
+
 function backToCategories() {
+
     document.getElementById("gallery").style.display = "none";
+
     document.querySelector(".memories").style.display = "block";
+
     document.getElementById("memories").scrollIntoView();
+
 }
 
+
+/* LIGHTBOX */
+
 function showLightbox(src) {
+
     document.getElementById("lightbox-image").src = src;
+
     document.getElementById("lightbox").style.display = "flex";
+
 }
 
 function closeLightbox() {
+
     document.getElementById("lightbox").style.display = "none";
+
 }
 
+
+/* START */
+
 loadCovers();
+
 </script>
 
 </body>
